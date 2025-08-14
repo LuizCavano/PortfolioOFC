@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primaria: #E63946; /* vermelho suave para destaque */
+    --secundaria: #B22234; /* tom mais escuro do vermelho */
+    --escuro: #E5E5E5; /* cinza escuro */
+    --maisescuro: #a5a5a5; /* quase preto */
+    --claro: #a7a7a7; /* cinza claro */
+    --vidro: rgba(255, 255, 255, 0.08); /* transparência */
+}
+
+body {
+    background-color: var(--escuro);
+    color: var(--claro);
+    line-height: 1.6;
+}
+
+/* ====== MENU ====== */
+.navegacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    backdrop-filter: blur(8px);
+    padding: 1rem 0;
+    z-index: 100;
+}
+
+.menu {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    list-style: none;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--claro);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--primaria);
+}
+
+/* ====== CABEÇALHO ====== */
+.cabecalho {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap; /* no celular quebra a linha */
+    overflow: hidden;
+
+}
+
+.foto-nova {
+    width: 500px; /* desktop grande */
+    max-width: 100%;
+    height: auto;
+    align-self: flex-end;
+}
+
+.texto-cabecalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.texto-cabecalho h1 {
+    font-size: 3.5rem;
+    color: var(--maisescuro);
+    margin-bottom: 0.5rem;
+}
+
+.texto-cabecalho p {
+    font-size: 2rem;
+    color: var(--primaria);
+}
+
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        text-align: center;
+        position: relative;
+        min-height: 100vh; /* garante altura total da tela */
+    }
+
+    .texto-cabecalho {
+        order: 1; /* texto primeiro */
+        margin-top: 20%;
+    }
+
+    .foto-nova {
+        order: 2; /* imagem depois */
+        width: 100%;
+        margin-top: auto; /* empurra a imagem para o fundo */
+    }
+
+    .texto-cabecalho h1 {
+        font-size: 2rem;
+    }
+
+    .texto-cabecalho p {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+
+
+
+/* ====== SEÇÃO SOBRE ====== */
+.sobre {
+    padding: 4rem 2rem;
+    background-color: #beb7b7;
+    text-align: center;
+}
+
+.sobre-titulo {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--primaria);
+}
+
+.sobre-paragrafo a {
+    color: var(--primaria);
+    text-decoration: underline;
+}
+.sobre-paragrafo{
+    color: #252525;
+    font-size: large;
+}
+
+/* ====== SEÇÃO PROJETOS ====== */
+.projetos {
+    padding: 4rem 2rem;
+    background-color: var(--escuro);
+    text-align: center;
+}
+
+.projetos-titulo {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primaria);
+}
+
+.projetos-caixa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    color: rgb(8, 28, 46);
+}
+
+.projetos-card {
+    background: var(--vidro);
+    padding: 1rem;
+    border-radius: 10px;
+    width: 280px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.projetos-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.projetos-imagem {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.info-projetos {
+    color: var(--primaria);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ====== SEÇÃO CONTATO ====== */
+.contatos {
+    padding: 4rem 2rem;
+    background-color: var(--maisescuro);
+    text-align: center;
+}
+
+.contatos-titulo {
+    font-size: 2rem;
+    color: var(--primaria);
+    margin-bottom: 2rem;
+}
+
+.grupo-form {
+    margin-bottom: 1rem;
+}
+
+.campo-form, .text-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    background: var(--vidro);
+    color: #ffffff;
+}
+
+.campo-form:focus, .text-form:focus {
+    outline: 2px solid var(--primaria);
+}
+
+.text-form {
+    height: 120px;
+    resize: none;
+}
+
+.btn-enviar {
+    background: var(--primaria);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background: var(--secundaria);
+}
+
+.projetos-imagem {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
